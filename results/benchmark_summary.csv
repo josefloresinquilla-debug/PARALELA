@@ -1,0 +1,5 @@
+config,replicas,t_exec_s,t_total_s,speedup_vs_t1,speedup_vs_seq,efficiency,throughput_per_s
+Secuencial (ref),1,28.8586,29.6214,0.8597,1.0,1.0,1039.55
+K8s Workers P=1,1,24.8101,25.5235,1.0,1.1632,1.0,1210.42
+K8s Workers P=2,2,13.222,13.9949,1.8764,2.1826,0.9382,2272.17
+K8s Workers P=4,4,7.3702,8.1067,3.3663,3.9156,0.8416,4072.0

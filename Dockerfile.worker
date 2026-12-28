@@ -1,0 +1,22 @@
+FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+RUN useradd --create-home --uid 10001 appuser
+
+COPY requirements-worker.txt .
+RUN pip install --no-cache-dir -r requirements-worker.txt
+
+COPY src/__init__.py src/__init__.py
+COPY src/config.py src/config.py
+COPY src/processor.py src/processor.py
+COPY src/worker.py src/worker.py
+
+RUN chown -R appuser:appuser /app
+USER appuser
+
+CMD ["python", "-m", "src.worker"]

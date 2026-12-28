@@ -1,0 +1,5 @@
+{
+  "worker": "179MB",
+  "master": "204MB",
+  "rabbitmq": "277MB"
+}
